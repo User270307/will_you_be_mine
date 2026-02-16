@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Valentine Proposal 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+            overflow: hidden;
+            background: black;
+        }
+
+        video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .overlay {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: -1;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 { font-size: 2.5em; }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            margin: 10px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover { transform: scale(1.1); }
+
+        .yes {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        .no {
+            background: white;
+            color: #ff4d6d;
+            position: absolute;
+        }
+
+        .hidden { display: none; }
+
+        input {
+            padding: 12px;
+            font-size: 18px;
+            border-radius: 25px;
+            border: none;
+            width: 280px;
+            text-align: center;
+        }
+
+        .error {
+            color: yellow;
+            margin-top: 15px;
+            font-size: 18px;
+            min-height: 30px;
+        }
+
+        /* HUGE GLOW TEXT */
+        .big-love {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 90px;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            text-shadow: 0 0 20px #ff4d6d,
+                         0 0 40px #ff1a4d,
+                         0 0 60px #ff0040;
+            animation: popGlow 1s forwards;
+            z-index: 10;
+        }
+
+        @keyframes popGlow {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            100% { transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        .glow-proposal {
+            font-size: 60px;
+            font-weight: bold;
+            text-shadow: 0 0 20px #ff4d6d,
+                         0 0 40px #ff1a4d;
+        }
+        .love-emoji {
+    position: fixed;
+    font-size: 24px;
+    pointer-events: none;
+    animation: floatUp 1.5s ease-out forwards;
+    z-index: 9999;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-120px) scale(1.8);
+        opacity: 0;
+    }
+}
+#surpriseImage {
+    transition: opacity 0.3s ease;
+}
+
+
+    </style>
+</head>
+
+<body>
+
+<video autoplay muted loop>
+    <source src="video.mp4" type="video/mp4">
+</video>
+<audio id="bgMusic" autoplay loop>
+    <source src="audio.mp3" type="audio/mp3">
+</audio>
+
+
+
+<div class="overlay"></div>
+
+<div class="container">
+
+    <!-- GREETING -->
+    <div id="page0">
+        <h1>💖 Happy Valentine’s Day 💖</h1>
+        <h3>
+            To the most special person in my life… 💕  <br>
+            I made something special just for you 🥰
+        </h3>
+        <button class="yes" onclick="playMusic(); nextPage('page1')">Start 💘</button>
+
+    </div>
+
+    <!-- PAGE 1 -->
+    <div id="page1" class="hidden">
+        <h1>Do you love me...? 💕</h1>
+        <button class="yes" onclick="nextPage('page2')">Of course 💖</button>
+        <button class="no">No 😜</button>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="page2" class="hidden">
+        <h1>Will you be my Valentine? 💖</h1>
+        <button class="yes" onclick="nextPage('page3')">Yes 😍</button>
+        <button class="no">No 😜</button>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div id="page3" class="hidden">
+        <h1>Do you promise to love me forever? 🥰</h1>
+        <button class="yes" onclick="nextPage('journeyPage')">Of course 💕</button>
+        <button class="no">No 🤭</button>
+    </div>
+
+    <!-- NEW JOURNEY PAGE -->
+    <div id="journeyPage" class="hidden">
+        <h1>When did we start our love journey? 💘</h1>
+        <input type="search" id="journeyDate" placeholder="Enter date...">
+        <br><br>
+        <button class="yes" onclick="checkJourney()">Search 💖</button>
+        <div class="error" id="journeyError"></div>
+    </div>
+
+    <!-- WORD PAGE -->
+    <div id="wordPage" class="hidden">
+        <h1>Say me the word which I love to hear from you 💌</h1>
+        <input type="text" id="loveWord" placeholder="Type here...">
+        <br><br>
+        <button class="yes" onclick="checkLoveWord()">Submit 💖</button>
+        <div class="error" id="wordError"></div>
+    </div>
+
+    <!-- BIG LOVE -->
+    <div id="bigLove" class="big-love hidden">
+        I LOVE YOU 💖
+    </div>
+
+    <!-- FINAL PAGE -->
+    <div id="finalPage" class="hidden">
+    <h1 class="glow-proposal">Enn Kudavey irupa la 💖🥹</h1>
+    <button class="yes" onclick="celebrate()">Irupen d ❤️</button>
+    <button class="no">Mudiyathu 😜</button>
+</div>
+<!-- FOREHEAD PAGE -->
+<div id="foreheadPage" class="hidden">
+    <h1>Then kiss my forehead 😚</h1>
+    <p>
+        A forehead kiss is not just love…  <br>
+        It’s protection, comfort, and forever promise 💕  <br>
+        Kiss me like I’m your whole world 🥺💖
+    </p>
+    <button class="yes" onclick="nextPage('cheekPage')">Kiss 😘</button>
+</div>
+
+<!-- CHEEK PAGE -->
+<div id="cheekPage" class="hidden">
+    <h1>Kiss my cheeks 😘</h1>
+    <p>
+        These cheeks blush only for you 🥰  <br>
+        Every soft kiss makes my heart skip a beat 💓 <br> 
+        Come closer… don’t be shy 😌
+    </p>
+    <button class="yes" onclick="nextPage('nosePage')">Muah 😚</button>
+</div>
+
+<!-- NOSE PAGE -->
+<div id="nosePage" class="hidden">
+    <h1>Kiss my nose 🥰</h1>
+    <p>
+        A tiny nose kiss is the cutest kind of love 💞  <br>
+        It’s playful… it’s sweet… it’s ours 😍  <br>
+        Just a small peck, my love 💋
+    </p>
+    <button class="yes" onclick="nextPage('lipsPage')">Cute Kiss 💕</button>
+</div>
+
+<!-- LIPS PAGE -->
+<div id="lipsPage" class="hidden">
+    <h1>Now lock my lips 💋</h1>
+    <p>
+        This is where words stop… <br>
+        And love speaks louder than anything else ❤️  <br>
+        Hold me close… and let the world disappear 🌙✨
+    </p>
+    <button class="yes" onclick="ultimateCelebrate()">Forever Yours 💖</button>
+</div>
+<!-- LOVE CALCULATOR PAGE -->
+<!-- LOVE CALCULATOR PAGE -->
+<div id="loveCalcPage" class="hidden">
+    <h1>Let us now calculate the love that you showed now 💖</h1>
+    
+    <p>Enter number of kisses you gave 😘</p>
+    <input type="number" id="kissInput" placeholder="Number of kisses">
+    <br><br>
+
+    <button class="yes" onclick="calculateLove()">Calculate Love 💘</button>
+    <button class="yes hidden" id="revaluateBtn" onclick="revaluateLove()">Revaluate 🔄</button>
+
+    <h2 id="loveResult" style="margin-top:20px;"></h2>
+
+    <button id="nextAfterRevaluate" class="hidden" onclick="goToSurprise()">Next 💖</button>
+
+</div>
+<div id="surprise"
+     style="position:fixed; inset:0; background:rgba(45,38,38,0.8);
+            display:none; opacity:0; transition:0.8s ease;
+            justify-content:center; align-items:center;
+            z-index:999; flex-direction:column; color:white; text-align:center;">
+    <img id="surpriseImage" src="image1.jpeg"
+     style="width:260px;border-radius:15px;
+     box-shadow:0 0 30px pink; cursor:pointer;">
+    <p style="margin-top:20px;font-size:20px;max-width:500px;">
+        No matter where life takes us,<br>
+        This heart will always choose you 💖<br><br>
+        You are my Today, my Tomorrow,<br>
+        and My Forever Valentine 🧿❤️💋
+    </p>
+</div>
+
+
+
+
+
+</div>
+
+<script>
+    /* Love Emojis on Every Click */
+document.addEventListener("click", function(e) {
+
+    let emojis = ["💖","💕","💘","💝","❤️","😍"];
+
+    let emoji = document.createElement("div");
+    emoji.className = "love-emoji";
+    emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+    emoji.style.left = e.clientX + "px";
+    emoji.style.top = e.clientY + "px";
+
+    document.body.appendChild(emoji);
+
+    setTimeout(() => {
+        emoji.remove();
+    }, 1500);
+});
+function playMusic() {
+    let music = document.getElementById("bgMusic");
+    music.play().catch(() => {});
+}
+
+window.addEventListener("click", function() {
+    let music = document.getElementById("bgMusic");
+    music.play().catch(()=>{});
+}, { once: true });
+
+
+function nextPage(pageId) {
+    document.querySelectorAll('.container > div').forEach(div => {
+        div.classList.add('hidden');
+    });
+    document.getElementById(pageId).classList.remove('hidden');
+}
+
+/* Runaway No Buttons */
+document.querySelectorAll(".no").forEach(button => {
+    button.addEventListener("mouseover", function() {
+        this.style.top = Math.random() * 80 + "%";
+        this.style.left = Math.random() * 80 + "%";
+    });
+});
+
+/* CHECK JOURNEY DATE */
+function checkJourney() {
+    let date = document.getElementById("journeyDate").value.trim().toLowerCase();
+    let error = document.getElementById("journeyError");
+
+    if (date === "19.11.2025" || date == "19/11/2025") {   // 🔥 CHANGE THIS TO YOUR REAL DATE
+        nextPage("wordPage");
+    } else {
+        let funny = [
+            "Olunga podu da venna mavaney💕",
+            "Olunga sollu da mairu 😡"
+        ];
+        error.innerText = funny[Math.floor(Math.random() * funny.length)];
+    }
+}
+
+/* WORD CHECK */
+function checkLoveWord() {
+    let word = document.getElementById("loveWord").value.trim().toLowerCase();
+    let error = document.getElementById("wordError");
+
+    if (word === "i love you di" || word == "i love you d" || word == "i love u di" || word == "i love u d" || word == "love you di" || word == "love u di" || word == "love you d" || word == "love u d") {
+
+        let bigLove = document.getElementById("bigLove");
+        bigLove.classList.remove("hidden");
+
+        setTimeout(() => {
+            bigLove.classList.add("hidden");
+            nextPage("finalPage");
+        }, 3000);
+
+    } else {
+
+        let funnyMessages = [
+            "Aiyooo wrong answer da 😜",
+            "Three magical words + something special 😉",
+            "Olunga podu da venna mavaney💕",
+            "Olunga sollu da mairu 😡"
+        ];
+
+        error.innerText = funnyMessages[Math.floor(Math.random() * funnyMessages.length)];
+    }
+}
+
+function celebrate() {
+    nextPage("foreheadPage");
+}
+function ultimateCelebrate() {
+    nextPage("loveCalcPage");
+}
+function calculateLove() {
+
+    let result = document.getElementById("loveResult");
+    let revaluateBtn = document.getElementById("revaluateBtn");
+
+    // Always show 50% first 😏
+    result.innerHTML = "Your Love Level is... 💋 <br><br> ❤️ 50% ❤️ <br><br> Not enoughhhh 😜 Give me more kisses!";
+    
+    revaluateBtn.classList.remove("hidden");
+}
+
+function revaluateLove() {
+
+    let result = document.getElementById("loveResult");
+    let restartBtn = document.getElementById("restartBtn");
+    let nextBtn = document.getElementById("nextAfterRevaluate");
+
+    result.innerHTML = "Revaluating... 🔄💞 <br><br> ❤️ 100% ❤️ <br><br> Perfectttt 😍 You love me sooo muchhh 💖🔥";
+
+    document.getElementById("revaluateBtn").classList.add("hidden");
+
+    nextBtn.classList.remove("hidden");   // Show NEXT button
+}
+function goToSurprise() {
+
+    // Hide calculator page correctly
+    document.getElementById("loveCalcPage").classList.add("hidden");
+
+    let surprise = document.getElementById("surprise");
+    surprise.style.display = "flex";
+
+    // Fade in effect
+    setTimeout(() => {
+        surprise.style.opacity = "1";
+    }, 10);
+}
+
+// Surprise Image Changer
+let images = [
+    "image1.jpeg",
+    "image2.jpeg",
+    "image3.jpeg",
+    "image4.jpeg"
+];
+
+let currentImage = 0;
+
+document.addEventListener("DOMContentLoaded", function() {
+    let img = document.getElementById("surpriseImage");
+
+    img.addEventListener("click", function() {
+        currentImage++;
+        
+        if (currentImage >= images.length) {
+            currentImage = 0; // loop back to first image
+        }
+
+        img.style.opacity = "0";
+
+        setTimeout(() => {
+            img.src = images[currentImage];
+            img.style.opacity = "1";
+        }, 300);
+    });
+});
+
+
+
+function showSurprise() {
+    document.getElementById("surprise").style.display = "flex";
+}
+
+
+
+</script>
+
+</body>
+</html>
